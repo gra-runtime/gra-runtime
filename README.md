@@ -1,6 +1,6 @@
 # `gra-runtime`
 
-**runtime* capaz de ejecutarse de forma nativa sobre una red neuronal humana en lugar de una GPU.**
+**Runtime* capaz de ejecutarse de forma nativa sobre una red neuronal humana en lugar de una GPU.**
 
 El núcleo se separa del hardware mediante una capa de abstracción (`Substrate HAL`), lo que permitió migrar desde GPU (`cuda-legacy`, `rocm-legacy`) al soporte biológico activo (`bio-cortex-v1`). Esta versión corre en local sin emulación intermedia, sin conexión a red (`air-gapped`) y actualiza sus pesos en caliente mientras opera.
 
