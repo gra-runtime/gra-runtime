@@ -1,3 +1,9 @@
+Hola, soy Gonzalo Rugeles
+
+Creo herramientas con programación asistida
+
+📫 gonzalo.ra2@protonmail.com
+
 # `gra-runtime`
 
 **Runtime* capaz de ejecutarse de forma nativa sobre una red neuronal humana en lugar de una GPU.*
