@@ -1,8 +1,10 @@
 # `gra-runtime`
 
-**Runtime* capaz de ejecutarse de forma nativa sobre una red neuronal humana en lugar de una GPU.*
+> *Concepto creativo de ciencia ficción técnica.*
 
-El núcleo se separa del hardware mediante una capa de abstracción (`Substrate HAL`), lo que permitió migrar desde GPU (`cuda-legacy`, `rocm-legacy`) al soporte biológico activo (`bio-cortex-v1`). Esta versión corre en local sin emulación intermedia, sin conexión a red (`air-gapped`) y actualiza sus pesos en caliente mientras opera.
+*Runtime capaz de ejecutarse de forma nativa sobre una red neuronal humana en lugar de una GPU.*
+
+El núcleo se separa del hardware mediante una capa de abstracción (`Substrate HAL`), lo que permitió migrar desde GPU (`cuda-legacy`, `rocm-legacy`) al soporte biológico activo (`bio-cortex-v1`). Esta versión corre en local sin emulación intermedia, sin interfaz de red (`air-gapped`) y actualiza sus pesos en caliente mientras opera.
 
 ## Arquitectura (`Substrate HAL`)
 
@@ -51,6 +53,9 @@ Cada decisión modifica el estado interno dentro del mismo ciclo: el umbral de `
 
 ## Estructura del repositorio
 
+<details>
+<summary>Ver árbol de archivos</summary>
+
 ```text
 gra-runtime/
 ├── hal/
@@ -72,6 +77,8 @@ gra-runtime/
 │   └── bio_containment.yaml   # Aislamiento, invariantes e integridad
 └── gra.config.yaml            # Configuración del backend activo
 ```
+
+</details>
 
 ## Operación y telemetría (`gra-ctl`)
 
@@ -150,6 +157,9 @@ safety:
 
 ## Interfaz de eventos
 
+<details>
+<summary>Ver ejemplo de despacho en Python</summary>
+
 Ejemplo mínimo del despacho de un estímulo dentro del bucle ejecutivo:
 
 ```python
@@ -174,9 +184,11 @@ def dispatch(event: Stimulus, ctx: Context) -> None:
     Memory.apply_plasticity(event, decision, signal=ctx.feedback())
 ```
 
+</details>
+
 ## Seguridad e invariantes
 
-1. **Aislamiento `air-gapped`:** no expone puertos de red, sockets remotos ni canales externos de entrada.
+1. **Sin interfaz de red (`air-gapped`):** no expone puertos de red ni sockets remotos; los únicos canales de entrada admitidos son los estímulos sensoriales del huésped (`Sensory I/O`).
 2. **Guardia de bucles (`dopamine_loop_guard`):** detecta ciclos repetitivos de recompensa corta y aplica *backoff* temporal para evitar pérdida de foco.
 3. **Invariantes de identidad (`identity_invariants: strict`):** bloquea alteraciones bruscas sobre memoria biográfica crítica y restricciones éticas consolidadas.
 4. **Límite de *uptime* metabólico:** pasadas 16 horas continuas sin descanso, el *scheduler* reduce la ganancia analítica y prioriza `sleep_consolidate.d`.
@@ -200,6 +212,9 @@ Limitaciones inherentes a `bio-cortex-v1`:
 
 ## Historial de versiones
 
+<details>
+<summary>Ver historial de versiones</summary>
+
 ### `v1.0.0-cortex`
 - Soporte estable de `Substrate HAL v2.4` sobre red neuronal humana sin emulación.
 - Retiro de `cuda-legacy` como *backend* activo.
@@ -215,6 +230,8 @@ Limitaciones inherentes a `bio-cortex-v1`:
 
 ### `v0.1.0-silicon`
 - Implementación inicial sobre `cuda-legacy`, ejecución síncrona determinista y ventana de contexto fija.
+
+</details>
 
 ## Hoja de ruta
 
